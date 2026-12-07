@@ -1,0 +1,359 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* Drawing library and playback controls. */
+.controls {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  max-width: calc(100% - 24px);
+  padding: 9px 12px;
+  border: 1px solid #33334f;
+  border-radius: 8px;
+  background: rgb(20 20 36 / 92%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+}
+.drawing-control,
+.slider-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #c5c1d8;
+  font-size: 12px;
+}
+.drawing-control select {
+  width: 132px;
+  max-width: 22vw;
+  padding: 5px 7px;
+  border: 1px solid #4b4b70;
+  border-radius: 4px;
+  background: #17172b;
+  color: #ece9f6;
+}
+.control-label { white-space: nowrap; }
+.slider-control input[type="range"] {
+  width: 100px;
+  accent-color: #a99aff;
+}
+.control-value {
+  min-width: 2.6em;
+  color: #a99aff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+.control-button {
+  padding: 6px 9px;
+  border: 1px solid #4b4b70;
+  border-radius: 4px;
+  background: #282842;
+  color: #e1ddf2;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.control-button:hover { background: #393957; }
+.control-button:focus-visible,
+.drawing-control select:focus-visible,
+.slider-control input:focus-visible {
+  outline: 2px solid #a99aff;
+  outline-offset: 2px;
+}
+.error-message {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-height: 30%;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid #7d4556;
+  border-radius: 6px;
+  background: rgb(52 22 34 / 94%);
+  color: #ffb6c6;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Timeline controls stay outside the canvas so seeking does not obscure art. */
+.timeline-panel {
+  position: absolute;
+  z-index: 7;
+  bottom: 12px;
+  left: 50%;
+  width: min(620px, calc(100% - 32px));
+  padding: 11px 14px 12px;
+  transform: translateX(-50%);
+  border: 1px solid #33334f;
+  border-radius: 8px;
+  background: rgb(20 20 36 / 94%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  color: #d6d2e4;
+}
+.timeline-heading,
+.path-facts {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.timeline-heading { justify-content: space-between; }
+.timeline-heading strong { color: #eeeafa; font-size: 13px; }
+.timeline-time,
+.path-time-range {
+  color: #b7aaff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.timeline-scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0 6px;
+}
+.timeline-caption {
+  color: #9d9ab0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.timeline-scrub input[type="range"] { flex: 1; min-width: 80px; accent-color: #a99aff; }
+.path-inspector {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) 1fr;
+  align-items: center;
+  gap: 7px 14px;
+  border-top: 1px solid #33334f;
+  padding-top: 8px;
+}
+.empty-inspector { display: block; color: #858299; font-size: 12px; }
+.path-select { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.path-select input[type="range"] { flex: 1; min-width: 40px; accent-color: #72d6c3; }
+.path-facts { flex-wrap: wrap; gap: 4px 10px; font-size: 11px; }
+.path-facts strong { color: #ece9f6; white-space: nowrap; }
+.path-state { white-space: nowrap; }
+.path-state.waiting { color: #8f8ca3; }
+.path-state.drawing { color: #72d6c3; }
+.path-state.complete { color: #a99aff; }
+.path-timing-track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: visible;
+  border-radius: 5px;
+  background: #303047;
+}
+.path-timing-window {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  min-width: 2px;
+  border-radius: 4px;
+}
+.path-timing-window.waiting { background: #77748b; }
+.path-timing-window.drawing { background: #72d6c3; }
+.path-timing-window.complete { background: #a99aff; }
+.timeline-playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 5px rgb(255 255 255 / 65%);
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, calc(100cqh - 220px));
+  height: min(100cqw, calc(100cqh - 220px));
+  margin-top: 52px;
+  margin-bottom: 132px;
+}
+
+@media (max-width: 900px) {
+  .controls { gap: 7px 10px; padding: 8px; }
+  .slider-control input[type="range"] { width: 76px; }
+}
+
+@media (max-width: 680px) {
+  .code-col { width: 44%; min-width: 240px; }
+  .controls { top: 8px; gap: 6px 8px; max-width: calc(100% - 16px); }
+  .drawing-control select { width: 100px; }
+  .slider-control { gap: 4px; }
+  .slider-control input[type="range"] { width: 58px; }
+  .control-label { font-size: 11px; }
+  .timeline-panel { bottom: 8px; width: calc(100% - 16px); padding: 9px; }
+  .timeline-heading { gap: 5px; }
+  .timeline-heading .control-button { padding: 5px 7px; }
+  .path-inspector { grid-template-columns: 1fr; gap: 6px; }
+  .path-timing-track { grid-column: 1; }
+  .canvas { width: min(100cqw, calc(100cqh - 290px)); height: min(100cqw, calc(100cqh - 290px)); margin-top: 112px; margin-bottom: 168px; }
+}
+
